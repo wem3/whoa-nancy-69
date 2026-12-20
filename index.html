@@ -25,9 +25,9 @@
   .why::before { content:"\2026\00a0"; color:var(--soft); }
   main { flex:1; width:100%; max-width:34rem; display:flex; flex-direction:column;
          justify-content:center; padding:1rem 1.4rem; cursor:pointer; user-select:none; }
-  .num { font-size:3.6rem; line-height:1.1; letter-spacing:.03em; color:var(--accent); font-variant-numeric:tabular-nums; }
+  .num { font-size:3.6rem; line-height:1.1; letter-spacing:.03em; text-align:center; color:var(--accent); font-variant-numeric:tabular-nums; }
   .why { font-size:1.55rem; line-height:1.35; margin:.8rem 0 0; min-height:6.5em; text-wrap:pretty; }
-  .hint { color:var(--soft); font-size:.95rem; margin-top:1rem; }
+  .hint { color:var(--accent); font-size:.95rem; margin:0 0 .35rem; text-align:center; }
   footer { padding:0 1rem 1.4rem; text-align:center; }
   #count { margin:0; }
   .all #count { display:none; }
@@ -45,17 +45,16 @@
 <header>
   <h1><b>69</b> reasons I'm grateful you're <b>69</b></h1>
   <!-- THE PREFACE. Edit here. -->
-  <p class="preface">I've only been around for 63% of your 69 years (would that I was forty-seven and a half, it would have been a better joke), but in that time, I am so grateful for you&hellip;</p>
+  <p class="preface">I've only been around for 63% of your 69 years (would that I was forty-seven and a half, it would have made for a better joke).  In that time, however, I feel so fortunate to have had a mother who is so consistently&hellip;</p>
 </header>
 
 <main id="card" aria-live="polite">
   <div class="num" id="num"></div>
   <p class="why" id="why"></p>
-  <p class="hint" id="hint">Tap anywhere for the next one.</p>
 </main>
 <ol id="all"></ol>
 
-<footer><p id="count"></p><button id="toggle" type="button">view all 69</button></footer>
+<footer><p class="hint" id="hint"></p><p id="count"></p><button id="toggle" type="button">view all 69</button></footer>
 
 <!-- THE REASONS: one per line, blank lines ignored. Edit only this block. -->
 <script type="text/plain" id="reasons">
@@ -65,7 +64,7 @@ making me write thank-you notes.  It has served me even better than you knew it 
 teaching me the key to comedy  And the other key to comedy And the other one
 cleverly disguising the sentiment "I'm over this, pipe down" as a lesson about keys to comedy
 not leaving Dad.  Let's see if that holds after a year's worth of 69 jokes?
-composing dozens of ditties to help us remember important facts and figures Singing them with aplomb
+composing dozens of ditties to help us remember important facts and figures (and singing them with aplomb)
 always dressing to the nines, and never to the sixes You're such a fashion plate!
 hewing to yellow-base grey-base theory
 being such a great listener.  I'll try to keep my repetition rate under your age this year...
@@ -175,7 +174,7 @@ getting away with looking like a spooky witch at formal occasions (and all the o
     num.textContent = roman(deck[pos] + 1);
     count.textContent = words(pos + 1) + ' of sixty-nine this session';
     why.innerHTML = fmt(reasons[deck[pos]]);
-    hint.textContent = pos === reasons.length - 1 ? 'That is the whole round. Tap to reshuffle.' : 'Tap anywhere for the next one.';
+    hint.textContent = pos === reasons.length - 1 ? '(tap anywhere to reshuffle)' : '(tap anywhere to advance)';
   }
   function next() {
     num.classList.add('fade'); why.classList.add('fade');
@@ -184,7 +183,8 @@ getting away with looking like a spooky witch at formal occasions (and all the o
   }
   if (restore()) advance(); else { deck = shuffle(-1); pos = 0; save(); }   // a new visit shows a new one
   reasons.forEach(r => { const li = document.createElement('li'); li.innerHTML = fmt(r); list.appendChild(li); });
-  document.getElementById('card').addEventListener('click', next);
+  // anywhere on the page advances, except the link at the bottom and the full-list view
+  document.addEventListener('click', e => { if (e.target.closest('button') || document.body.classList.contains('all')) return; next(); });
   document.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'ArrowRight') next(); });
   toggle.addEventListener('click', () => {
     const all = document.body.classList.toggle('all');
